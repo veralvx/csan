@@ -114,7 +114,7 @@ jobs:
       # Its API key lasts 15 minutes: the source gem gets one of its own.
       - name: Configure the RubyGems credentials
         if: steps.release.outputs.publish == 'true'
-        uses: rubygems/configure-rubygems-credentials@v2.1.0
+        uses: rubygems/configure-rubygems-credentials@v2.2.0
 
       - name: Push the platform gems
         if: steps.release.outputs.publish == 'true'
@@ -181,7 +181,7 @@ jobs:
 
       - name: Configure the RubyGems credentials again
         if: steps.crates.outputs.push == 'true'
-        uses: rubygems/configure-rubygems-credentials@v2.1.0
+        uses: rubygems/configure-rubygems-credentials@v2.2.0
 
       - name: Push the source gem
         if: steps.crates.outputs.push == 'true'
