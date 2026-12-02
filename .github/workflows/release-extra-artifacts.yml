@@ -117,7 +117,7 @@ jobs:
           targets: wasm32-unknown-unknown
 
       - name: Install Nix
-        uses: cachix/install-nix-action@v31
+        uses: cachix/install-nix-action@v32
 
       # the Typst harness's tools at the versions flake.lock locks, as `nix
       # develop` and rust-ci.yml have them (flake.nix's `typst-tools`:

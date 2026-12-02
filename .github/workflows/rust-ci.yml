@@ -211,7 +211,7 @@ jobs:
 
       - name: Install Nix
         # flakes on, and the job's token for GitHub fetches
-        uses: cachix/install-nix-action@v31
+        uses: cachix/install-nix-action@v32
 
       # the Typst harness's tools at the versions flake.lock locks, as `nix
       # develop` has them (flake.nix's `typst-tools`: typst and just among
