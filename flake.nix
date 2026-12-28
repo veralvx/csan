@@ -5,6 +5,7 @@
 #
 #   nix build            the binary, as ./result/bin/csan
 #   nix run . -- --help  the binary, run (`nix run github:veralvx/csan -- ...`)
+#   overlays.default     `pkgs.csan` on the consumer's own nixpkgs
 #   nix develop          the shell: the toolchain (with the wasm target), just,
 #                        dprint, cog, git-cliff, cargo-audit, and the bindings'
 #                        tools (maturin, pytest, mypy, ruby with bundler and
@@ -267,9 +268,11 @@
               inherit pname;
               # for the processor that the package set is for, where it names one
               # (`hostPlatform.gcc.arch`), as nixpkgs' C compiler is told; on x86 alone, whose
-              # names LLVM shares
+              # names LLVM shares. By this variable, for cargo adds it to the rustflags that
+              # nixpkgs sets, and RUSTFLAGS would replace them
               env = lib.optionalAttrs (hostPlatform.isx86_64 && hostPlatform.gcc ? arch) {
-                RUSTFLAGS = "-C target-cpu=${hostPlatform.gcc.arch}";
+                "CARGO_TARGET_${hostPlatform.rust.cargoEnvVarTarget}_RUSTFLAGS" =
+                  "-C target-cpu=${hostPlatform.gcc.arch}";
               };
               cargoBuildFlags = [ "--package=${pname}" ];
               cargoTestFlags = [
@@ -389,8 +392,10 @@
             # change fails it
             format = formatter.check ./.;
             inherit package;
-            # the same derivation, by the overlay
-            overlay = (pkgs.extend overlay).${pname};
+            # the overlay gives this derivation on this nixpkgs
+            overlay =
+              assert (pkgs.extend overlay).${pname}.drvPath == package.drvPath;
+              package;
             # the dev shells built, not just evaluated: an input update that
             # breaks a tool in either fails here, before Dependabot's pull
             # request can merge
