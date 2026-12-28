@@ -74,6 +74,10 @@ nix build github:veralvx/csan     # ./result/bin/csan
 nix profile install github:veralvx/csan
 ```
 
+`overlays.default` adds the same package, on the same toolchain, to your own nixpkgs as
+`pkgs.csan`. Where that nixpkgs is for one x86-64 processor (`hostPlatform.gcc.arch`), so is
+the binary.
+
 ## Rust
 
 The library is the [`csan-core`](https://crates.io/crates/csan-core) crate
