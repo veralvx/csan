@@ -1,6 +1,6 @@
 # The Typst package's harness: its tests, checks, bundle and local install. The package is pkg/
-# (typst.toml, lib.typ, the plugin csan_typst.wasm), so every recipe runs there. From the
-# repository's root, the root justfile's `mod typst` runs these as `just typst <recipe>`.
+# (typst.toml, lib.typ and csan.typ, the plugin csan_typst.wasm), so every recipe runs there.
+# From the repository's root, the root justfile's `mod typst` runs these as `just typst <recipe>`.
 #
 # What a recipe needs to know about the package it reads at run time from typst.toml
 # (`just manifest`). The plugin is the committed pkg/csan_typst.wasm: after a change to the Rust,
@@ -196,7 +196,7 @@ bundle:
             typst.toml | README.md | CHANGELOG.md | LICENSE | LICENSE-*) continue ;;
         esac
         # the code: the entrypoint's directory, or, when that is the package's root (csan's
-        # lib.typ), its Typst files and the plugin (csan_typst.wasm) the entrypoint loads
+        # lib.typ), its Typst files and the plugin (csan_typst.wasm) they load
         if [ "$source" != . ] && [[ $file == "$source"/* ]]; then continue; fi
         if [ "$source" = . ] && [[ $file == *.typ || $file == *.wasm ]]; then continue; fi
         # exclude's globs, approximately as gitignore reads them (a `*` here crosses a `/`)
