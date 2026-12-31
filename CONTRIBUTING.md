@@ -19,7 +19,7 @@ To build and test locally, you will need the following tools:
   --component miri`).
 - **For releasing:** git-cliff and jq, which `just release` uses.
 - **Optional, for the Typst plugin:** the `wasm32-unknown-unknown` target
-  (`rustup target add wasm32-unknown-unknown`), the `typst` CLI (0.14.2+)
+  (`rustup target add wasm32-unknown-unknown`), the `typst` CLI (0.14.0+)
   to run the plugin test documents, and `wasm-opt` (binaryen) if you want
   to shrink the packaged artifact.
 - **Optional, for the Typst package's harness** (`just typst ...`): typst,
@@ -107,7 +107,7 @@ typstyle), tinymist's lint (`lint`), the justfile's script recipes
 `@preview/csan` import at `typst.toml`'s version (`versions-check`), the
 README's `typ` blocks and the examples compiled against the bundle
 (`readme-check`, `examples-check`; `floor` does both on the oldest
-supported Typst, as `typst-0.14.2`), the README's figure as its example
+supported Typst, as `typst-0.14.0`), the README's figure as its example
 renders (`figures-check`), and typst-package-check on the bundle
 (`package-check`, offline unless `just typst::online=true typst
 package-check`). `just typst bundle` writes the package as typst/packages

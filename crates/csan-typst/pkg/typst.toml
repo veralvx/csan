@@ -8,5 +8,5 @@ description = "Generate Cutter call numbers for library cataloging."
 repository = "https://github.com/veralvx/csan"
 keywords = ["cutter", "cutter-sanborn", "library-of-congress", "library", "cataloging", "call-number"]
 categories = ["utility"]
-compiler = "0.14.2"
+compiler = "0.14.0"
 exclude = ["/examples", "/tests"]

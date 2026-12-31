@@ -191,7 +191,7 @@ error: assertion failed: `strip-article`: expected boolean, found string
 
 ## Compatibility
 
-Requires Typst 0.14.2 or later. The package has no dependencies; the plugin
+Requires Typst 0.14.0 or later. The package has no dependencies; the plugin
 (`csan_typst.wasm`) is included.
 
 ## License

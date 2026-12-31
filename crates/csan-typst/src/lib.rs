@@ -39,7 +39,7 @@ wasm_minimal_protocol::initiate_protocol!();
 
 /// The CBOR argument map shared by every plugin function.
 ///
-/// Unknown keys are rejected, so that a plugin older than `lib.typ` fails
+/// Unknown keys are rejected, so that a plugin older than `csan.typ` fails
 /// instead of silently ignoring an argument it doesn't know.
 #[derive(Deserialize, Debug)]
 #[serde(deny_unknown_fields)]
