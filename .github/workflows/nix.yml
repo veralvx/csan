@@ -1,8 +1,9 @@
 name: Nix
 
 # The flake's formatter (`nix fmt`), then its checks (flake.nix): clippy,
-# rustfmt, rustdoc, the csan binary with its tests, the format and both dev
-# shells, built in the sandbox with the toolchain rust-toolchain.toml pins;
+# rustfmt, rustdoc, the csan binary with its tests, the format, the Nix's
+# lints (deadnix, nixf-diagnose) and both dev shells, built in the sandbox
+# with the toolchain rust-toolchain.toml pins;
 # the Typst package's harness (its tests, checks and shell) and the
 # workflows (actionlint) -- on x86_64 and aarch64 Linux and aarch64 macOS,
 # the flake's systems, so each is built natively and none is first built by
