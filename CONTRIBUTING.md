@@ -40,8 +40,10 @@ Ruby with Bundler, libclang, just, dprint, cocogitto, git-cliff,
 cargo-audit, maturin, wasm-pack, Node, binaryen, and the Typst harness's
 tools. `nix develop .#miri` is a nightly
 shell for Miri, which `just miri` uses on its own inside a Nix shell. `nix
-flake check` builds what CI's `nix.yml` checks, and `nix fmt` formats the
-Nix files, the Typst code (typstyle) and the Typst harness's justfile.
+flake check` builds what CI's `nix.yml` checks, the Nix's lints among them
+(`deadnix --fail -L` and `nixf-diagnose` on every `.nix` file; the dev shell
+has both), and `nix fmt` formats the Nix files, the Typst code (typstyle)
+and the Typst harness's justfile.
 
 ## Setup
 

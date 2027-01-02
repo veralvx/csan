@@ -7,7 +7,8 @@
 #   nix run . -- --help  the binary, run (`nix run github:veralvx/csan -- ...`)
 #   overlays.default     `pkgs.csan` on the consumer's own nixpkgs
 #   nix develop          the shell: the toolchain (with the wasm target), just,
-#                        dprint, cog, git-cliff, cargo-audit, and the bindings'
+#                        dprint, cog, git-cliff, cargo-audit, nixfmt, deadnix,
+#                        nixf-diagnose, and the bindings'
 #                        tools (maturin, pytest, mypy, ruby with bundler and
 #                        libclang, wasm-pack, node, typst)
 #   nix develop .#miri   nightly with Miri, for `just miri`
@@ -20,7 +21,8 @@
 #   nix fmt              nixfmt, through treefmt; `nix fmt -- --ci` formats,
 #                        and fails if that changed a file
 #   nix flake check      clippy, rustfmt, rustdoc and the binary's tests, the
-#                        format (`nix fmt`'s verdict), the overlay and both dev
+#                        format (`nix fmt`'s verdict), the Nix's lints
+#                        (deadnix -L, nixf-diagnose), the overlay and both dev
 #                        shells;
 #                        the Typst package's harness (crates/csan-typst):
 #                        typst-package-check built, its tests (tytanic), its
@@ -189,6 +191,11 @@
             name = "typst-tools";
             paths = lib.attrValues (removeAttrs typstTools [ "typst-package-check" ]) ++ [ pkgs.jq ];
           };
+          # every .nix file, for the Nix's lints (deadnix, nixf-diagnose)
+          nixSource = lib.fileset.toSource {
+            root = ./.;
+            fileset = lib.fileset.fileFilter (file: file.hasExt "nix") ./.;
+          };
           # what the harness reads: its justfile and the package,
           # so an edit elsewhere reruns none of its checks (its
           # `versions-check` sees the package's imports alone here; Rust
@@ -310,6 +317,8 @@
                 pkgs.cargo-audit
                 pkgs.cargo-dist
                 pkgs.nixfmt
+                pkgs.deadnix
+                pkgs.nixf-diagnose
                 # the bindings: Python (maturin, pytest, and mypy for the
                 # stubs' stubtest), Ruby (with bundler; libclang, through
                 # bindgenHook, for rb-sys), npm (wasm-pack, node, binaryen's
@@ -361,6 +370,18 @@
             typst-tests = typstCheck "tests" "test";
             typst-package = typstCheck "package" "versions-check readme-check examples-check figures-check package-check lint";
             typst-shell = typstCheck "shell" "shell-check";
+            # the Nix's lints, on every .nix file the repository holds:
+            # deadnix's dead code, failing on any (lambda pattern names
+            # left alone, -L: a flake's or a callPackage file's arguments are
+            # its interface, whether used or not), and nixf's diagnostics
+            deadnix = pkgs.runCommand "deadnix" { nativeBuildInputs = [ pkgs.deadnix ]; } ''
+              deadnix --fail -L ${nixSource}
+              touch $out
+            '';
+            nixf-diagnose = pkgs.runCommand "nixf-diagnose" { nativeBuildInputs = [ pkgs.nixf-diagnose ]; } ''
+              find ${nixSource} -name '*.nix' -type f -print0 | sort -z | xargs -0 nixf-diagnose
+              touch $out
+            '';
             # actionlint on a copy, in a repository of its own, as it runs
             # from the root: with no file named, it finds the workflows, and
             # .github/actionlint.yaml
